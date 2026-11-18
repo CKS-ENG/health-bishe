@@ -1,0 +1,384 @@
+/* ==========================================================================
+   Element Plus 主题定制
+   通过覆盖 EP 的 CSS 变量实现运行时换肤，无需引入 theme-chalk 源码
+   ========================================================================== */
+:root {
+  /* 主色及其派生（EP 需要 light-3/5/7/8/9 与 dark-2 这几档） */
+  --el-color-primary: var(--brand-primary);
+  --el-color-primary-light-3: #7dd3fc;
+  --el-color-primary-light-5: #bae6fd;
+  --el-color-primary-light-7: #d8effd;
+  --el-color-primary-light-8: #e6f4fe;
+  --el-color-primary-light-9: var(--brand-primary-soft);
+  --el-color-primary-dark-2: #0284c7;
+
+  --el-color-success: var(--accent-green-deep);
+  --el-color-success-light-9: var(--accent-green-soft);
+  --el-color-warning: var(--accent-orange);
+  --el-color-warning-light-9: var(--accent-orange-soft);
+  --el-color-danger: #f5483b;
+  --el-color-error: #f5483b;
+  --el-color-info: var(--text-secondary);
+
+  /* 字体与文字色 */
+  --el-font-family: 'Inter', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --el-text-color-primary: var(--text-primary);
+  --el-text-color-regular: var(--text-regular);
+  --el-text-color-secondary: var(--text-secondary);
+  --el-text-color-placeholder: var(--text-placeholder);
+
+  /* 圆角 / 边框 / 阴影 */
+  --el-border-radius-base: 10px;
+  --el-border-radius-small: 8px;
+  --el-border-radius-round: var(--radius-full);
+  --el-border-color: var(--border-color);
+  --el-border-color-light: var(--border-color);
+  --el-border-color-lighter: var(--border-color-light);
+  /* 注意：这两个变量是「颜色」槽位，只能给实色。
+     之前塞的是 --bg-card（线性渐变），在 background-color 里属于非法值，
+     会被浏览器丢弃成透明，导致 MessageBox / Dialog 整块透明、按钮文字看不清 */
+  --el-fill-color-blank: #e8f1fb;
+  --el-bg-color: #e8f1fb;
+  --el-bg-color-overlay: #e8f1fb;
+  --el-mask-color: rgba(16, 32, 56, 0.42);
+  --el-box-shadow-light: var(--shadow-sm);
+  --el-box-shadow: var(--shadow-md);
+
+  /* 控件尺寸略微放大，视觉更舒展 */
+  --el-component-size: 38px;
+  --el-component-size-large: 44px;
+}
+
+/* ---------- 按钮 ---------- */
+.el-button {
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast), filter var(--transition-fast);
+}
+
+/* 主按钮单独处理悬浮动效，这里排除掉，避免 transform 互相覆盖 */
+.el-button:not(.is-text):not(.is-link):not(.el-button--primary):hover {
+  transform: translateY(-1px);
+}
+
+/* 蓝绿渐变主按钮：药丸形 + 柔光投影 */
+.el-button--primary {
+  border: none;
+  border-radius: 999px;
+  background-image: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  background-color: transparent;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.32);
+  transition: transform 0.28s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+    box-shadow var(--transition-fast), filter var(--transition-fast);
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus {
+  background-image: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  background-color: transparent;
+  filter: brightness(1.08);
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 24px rgba(14, 165, 233, 0.42);
+}
+
+.el-button--primary.is-disabled,
+.el-button--primary.is-disabled:hover {
+  background-image: none;
+  background-color: var(--el-color-primary-light-5);
+  box-shadow: none;
+  filter: none;
+  transform: none;
+}
+
+/* ---------- 输入框 / 选择器：浅灰底 + 内凹阴影 ---------- */
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select__wrapper {
+  border-radius: 12px;
+  background-color: var(--bg-control);
+  border: 1px solid #a5bbd1;
+  box-shadow: inset 0 1px 2px rgba(16, 32, 56, 0.06);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.el-input__wrapper:hover,
+.el-textarea__inner:hover,
+.el-select__wrapper:hover,
+.el-input .el-input__wrapper:hover,
+.el-select .el-select__wrapper:hover {
+  border-color: #8fa6bf;
+  background-color: #d3e2f1;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* 聚焦：科技蓝边框 + 3px 柔光扩散环（提高一层特异性，压过 EP 默认的 1px 内阴影） */
+.el-input__wrapper.is-focus,
+.el-textarea__inner:focus,
+.el-select__wrapper.is-focused,
+.el-input .el-input__wrapper.is-focus,
+.el-select .el-select__wrapper.is-focused {
+  border-color: #0ea5e9;
+  background-color: #f3f8fd;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+/* 禁用态保持浅灰底，不反白 */
+.el-input.is-disabled .el-input__wrapper,
+.el-select__wrapper.is-disabled,
+.el-textarea.is-disabled .el-textarea__inner {
+  background-color: var(--bg-control);
+  border-color: #cddbe9;
+  box-shadow: none;
+}
+
+/* 输入框内部原生 input 保持透明，避免叠出灰底 */
+.el-input__inner {
+  background-color: transparent;
+}
+
+/* 表单项统一竖向留白 */
+.el-form:not(.el-form--inline) .el-form-item {
+  margin-bottom: 24px;
+}
+
+/* ---------- 卡片 / 弹窗 / 抽屉 ---------- */
+.el-card {
+  border-radius: var(--radius-lg);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.el-dialog {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+
+.el-dialog__header {
+  margin-right: 0;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border-color-light);
+}
+
+.el-dialog__body {
+  padding: 24px;
+}
+
+/* ---------- 确认弹窗（ElMessageBox）----------
+   退出登录等二次确认都用它，必须和背景拉开层次，不能再和画布糊在一起 */
+.el-message-box {
+  --el-messagebox-border-radius: 18px;
+  padding: 22px 24px 20px;
+  border: 1px solid var(--stroke-card);
+  border-radius: 18px;
+  background: var(--bg-card);
+  box-shadow: var(--highlight-card), var(--shadow-e3);
+}
+
+.el-message-box__header {
+  padding: 0 0 10px;
+}
+
+.el-message-box__title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-main);
+}
+
+.el-message-box__content {
+  padding: 6px 0 18px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--text-sub);
+}
+
+.el-message-box__status.el-icon {
+  font-size: 22px;
+}
+
+/* 取消类按钮：给实色底 + 描边，避免和弹窗底色融在一起 */
+.el-message-box__btns {
+  gap: 10px;
+}
+
+.el-message-box__btns .el-button:not(.el-button--primary) {
+  color: var(--text-main);
+  background-color: #c3d5e7;
+  border: 1px solid #a5bbd1;
+}
+
+.el-message-box__btns .el-button:not(.el-button--primary):hover {
+  color: var(--text-main);
+  background-color: #d7e4f2;
+  border-color: #8fa6bf;
+}
+
+.el-message-box__btns .el-button--primary {
+  padding: 0 22px;
+}
+
+.el-message,
+.el-notification {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border-color);
+}
+
+/* ---------- 表格：白底 + 极浅灰表头 + 极简分隔线 ---------- */
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: #c3d5e7;
+  --el-table-header-text-color: #4a5a70;
+  --el-table-text-color: var(--text-main);
+  --el-table-border-color: rgba(16, 32, 56, 0.08);
+  --el-table-row-hover-bg-color: rgba(16, 185, 129, 0.1);
+  background-color: transparent;
+  border-radius: var(--radius-md);
+}
+
+.el-table,
+.el-table__inner-wrapper,
+.el-table__header-wrapper,
+.el-table__body-wrapper,
+.el-table__footer-wrapper,
+.el-table tr,
+.el-table th.el-table__cell,
+.el-table td.el-table__cell {
+  background-color: transparent;
+}
+
+/* 表头：L1+ 压条 + 12.5px/600 深灰字 */
+.el-table th.el-table__cell {
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: #4a5a70;
+  background-color: #c3d5e7 !important;
+  border-right: none !important;
+  border-bottom: 1px solid rgba(16, 32, 56, 0.1) !important;
+}
+
+/* 单元格：无竖线，仅极细的灰蓝分隔线 */
+.el-table td.el-table__cell {
+  border-right: none !important;
+  border-bottom: 1px solid rgba(16, 32, 56, 0.06) !important;
+}
+
+/* 斑马纹：压深一层而不是提亮，避免整片表格发白 */
+.el-table__body tr.el-table__row:nth-child(even) > td.el-table__cell {
+  background-color: rgba(16, 32, 56, 0.06) !important;
+}
+
+/* 行悬浮：极淡荧光绿，贴合健康运动主题（必须写在斑马纹之后） */
+.el-table__body tr.el-table__row:hover > td.el-table__cell {
+  background-color: rgba(16, 185, 129, 0.1) !important;
+}
+
+/* 合计行：同 L1+ 压条 */
+.el-table__footer td.el-table__cell {
+  background-color: rgba(16, 32, 56, 0.1) !important;
+  border-top: 1px solid rgba(16, 32, 56, 0.1) !important;
+  font-weight: 600;
+}
+
+/* 去掉表头与表体之间的分隔伪元素 */
+.el-table__inner-wrapper::before {
+  display: none;
+}
+
+/* 单元格留白加大，数据不拥挤 */
+.el-table .el-table__cell {
+  padding: 18px 0;
+}
+
+.el-table .cell {
+  padding-left: 16px;
+  padding-right: 16px;
+  line-height: 1.7;
+}
+
+
+/* ---------- 标签 / 标签页 / 分页 ---------- */
+/* Tag 统一浅色底 + 同色系深色文字，彻底去掉白底（EP 的类型修饰符带双类名，需同等特异性覆盖） */
+.el-tag:not(.el-tag--dark) {
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border-color: #bae6fd;
+}
+
+.el-tag--primary:not(.el-tag--dark) {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border-color: #bae6fd;
+}
+
+.el-tag--success:not(.el-tag--dark) {
+  background-color: #ecfdf5;
+  color: #047857;
+  border-color: #a7f3d0;
+}
+
+.el-tag--warning:not(.el-tag--dark) {
+  background-color: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+}
+
+.el-tag--danger:not(.el-tag--dark),
+.el-tag--error:not(.el-tag--dark) {
+  background-color: #fef2f2;
+  color: #dc2626;
+  border-color: #fecaca;
+}
+
+.el-tag--info:not(.el-tag--dark) {
+  background-color: #e2eaf5;
+  color: #475569;
+  border-color: #c9d8e6;
+}
+
+/* 深色 Tag 不在浅底体系内，只统一圆角与字重 */
+.el-tag--dark {
+  border-radius: var(--radius-xs);
+  font-weight: 600;
+}
+
+/* 数字角标同样使用浅蓝底深蓝字，圆点角标由各页面单独着色 */
+.el-badge__content:not(.is-dot) {
+  background-color: #e0f2fe;
+  color: #0284c7;
+  border: 1px solid #bae6fd;
+  font-weight: 700;
+}
+
+.el-tabs__item {
+  font-weight: 500;
+}
+
+.el-pagination.is-background .el-pager li {
+  border-radius: var(--radius-xs);
+}
+
+/* ---------- 下拉菜单 ---------- */
+.el-dropdown-menu,
+.el-popper.is-light {
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+}
+
+.el-dropdown-menu__item {
+  border-radius: var(--radius-xs);
+  margin: 2px 6px;
+}
+
+/* ---------- 空状态 ---------- */
+.el-empty__description p {
+  color: var(--text-secondary);
+}

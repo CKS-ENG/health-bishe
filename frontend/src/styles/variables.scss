@@ -1,0 +1,79 @@
+/* ==========================================================================
+   设计令牌（Design Tokens）
+   主题：科技蓝 #1677FF  +  活力橙 #FF7A45 / 荧光绿 #00E5A0
+   全部以 CSS 变量暴露，任意组件内 var(--xxx) 即可取用
+   ========================================================================== */
+:root {
+  /* ---------- 品牌主色 ---------- */
+  --brand-primary: #0ea5e9;
+  --brand-primary-hover: #38bdf8;
+  --brand-primary-active: #0284c7;
+  --brand-primary-soft: rgba(14, 165, 233, 0.1);
+  --brand-primary-border: rgba(14, 165, 233, 0.28);
+
+  /* 渐变：科技蓝 -> 荧光绿 */
+  --brand-gradient: linear-gradient(135deg, #0ea5e9 0%, #10b981 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #38bdf8 0%, #34d399 100%);
+  --brand-gradient-soft: linear-gradient(135deg, #dce9f6 0%, #d8e7f5 55%, #d2e8e1 100%);
+
+  /* ---------- 强调色 ---------- */
+  --accent-orange: #ff7a45;
+  --accent-orange-soft: #fff1eb;
+  --accent-green: #00e5a0;
+  --accent-green-deep: #00c48c;
+  --accent-green-soft: #e6fbf4;
+  /* 科技蓝：原紫色系槽位统一改蓝，杜绝任何紫粉残留 */
+  --accent-blue: #0ea5e9;
+  --accent-blue-soft: #e6f4fe;
+  --accent-purple: #0ea5e9;
+  --accent-purple-soft: #e6f4fe;
+  --accent-cyan: #22d3ee;
+
+  /* ---------- 文本 ---------- */
+  --text-primary: #1d2129;
+  --text-regular: #4e5969;
+  --text-secondary: #52617a;
+  --text-placeholder: #6b7c95;
+  --text-inverse: #ffffff;
+  --text-inverse-2: rgba(255, 255, 255, 0.72);
+  --text-inverse-3: rgba(255, 255, 255, 0.46);
+
+  /* ---------- 背景 / 边框 ---------- */
+  --bg-page: #b6c9dd;
+  --bg-card: #e1ecf7;
+  --bg-card-sub: #d3e1ef;
+  --bg-hover: #d5e3f2;
+  --bg-sidebar: #101c33;
+  --bg-sidebar-deep: #0a1425;
+  --border-color: #e9eef7;
+  --border-color-light: #f2f5fb;
+  --border-inverse: rgba(255, 255, 255, 0.08);
+
+  /* ---------- 圆角 ---------- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-full: 999px;
+
+  /* ---------- 阴影 ---------- */
+  --shadow-xs: 0 1px 2px rgba(16, 42, 84, 0.05);
+  --shadow-sm: 0 2px 10px rgba(16, 42, 84, 0.06);
+  --shadow-md: 0 8px 24px rgba(16, 42, 84, 0.08);
+  --shadow-lg: 0 18px 44px rgba(16, 42, 84, 0.12);
+  --shadow-primary: 0 10px 24px rgba(22, 119, 255, 0.28);
+  --shadow-glow-green: 0 10px 24px rgba(0, 229, 160, 0.26);
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.18s var(--ease-out);
+  --transition-base: 0.28s var(--ease-out);
+  --transition-slow: 0.45s var(--ease-out);
+
+  /* ---------- 布局尺寸 ---------- */
+  --sidebar-width: 236px;
+  --sidebar-width-collapsed: 78px;
+  --topbar-height: 68px;
+  --content-padding: 24px;
+}

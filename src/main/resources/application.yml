@@ -1,0 +1,91 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: health1
+
+  # ==================== 本地私有配置 ====================
+  # 大模型 API Key 等敏感项放在 application-local.yml（已被 .gitignore 排除，不随代码提交）。
+  # optional 前缀保证该文件缺失时应用照常启动，AI 功能自动降级为本地生成。
+  config:
+    import: optional:classpath:application-local.yml
+
+  # ==================== Servlet 编码 ====================
+  # Spring Boot 4 起由 server.servlet.encoding.* 迁移至 spring.servlet.encoding.*
+  # （旧名仍可用但已废弃，且 IDE 因作用域问题无法识别，会标红）
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+
+  # ==================== 数据源 / 连接池（HikariCP） ====================
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/health?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: your_password
+    type: com.zaxxer.hikari.HikariDataSource
+    hikari:
+      pool-name: HealthHikariPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 600000          # 空闲连接超时：10 分钟
+      max-lifetime: 1800000         # 连接最大存活时间：30 分钟
+      connection-timeout: 30000     # 获取连接超时：30 秒
+      connection-test-query: SELECT 1
+
+  # ==================== JSON 序列化 ====================
+  jackson:
+    date-format: yyyy-MM-dd HH:mm:ss
+    time-zone: GMT+8
+    default-property-inclusion: non_null
+
+# ==================== MyBatis-Plus ====================
+mybatis-plus:
+  # Mapper XML 位置（暂未使用 XML 也不影响启动）
+  mapper-locations: classpath*:/mapper/**/*.xml
+  # 实体别名包
+  type-aliases-package: etu.gzccc.springboot.health.entity
+  configuration:
+    # 下划线转驼峰：body_info -> bodyInfo
+    map-underscore-to-camel-case: true
+    # 控制台打印 SQL 日志（开发环境用）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    cache-enabled: false
+  global-config:
+    banner: false
+    db-config:
+      # 主键策略：数据库自增
+      id-type: auto
+
+# ==================== JWT ====================
+jwt:
+  # 签名密钥：HS256 要求至少 32 位。
+  # 生产部署务必通过环境变量 JWT_SECRET 覆盖；默认值仅用于本地开发。
+  secret: ${JWT_SECRET:local-dev-only-8f3c2a9e-4b7d-4f1a-9c6e-2d5b8a0f3e71}
+  # 过期时间（毫秒）：604800000 = 7 天
+  expire: 604800000
+  # 存放 Token 的请求头名称
+  header: Authorization
+  # Token 前缀
+  prefix: "Bearer "
+
+# ==================== 大模型 API（火山方舟 / Ark） ====================
+ai:
+  # 是否真正请求大模型；为 false 时走本地降级逻辑（不产生任何外部请求）
+  enabled: true
+  # API Key：从环境变量 AI_API_KEY 注入；本地开发写在 application-local.yml 里。
+  # 两者都没有时为空，AI 功能自动降级为本地统计生成，不会影响启动。
+  api-key: ${AI_API_KEY:}
+  # 火山方舟 OpenAI 兼容协议地址
+  base-url: https://ark.cn-beijing.volces.com/api/v3
+  # 模型 ID（方舟要求使用真实 model id 或推理接入点 ID，形如 ep-2024xxxx）
+  # DeepSeek-V4-Pro 正式版对应的 model id 为 deepseek-v4-pro-ga-260813（ga = 正式版）
+  model: deepseek-v4-pro-ga-260813
+  # 连接超时（毫秒）：连不上方舟时快速失败，避免线程空等
+  connect-timeout: 10000
+  # 读取超时（毫秒）：等待模型返回内容的最长时间
+  # 约束：前端 axios 对生成接口的超时必须大于该值（见 frontend/src/api/ai.js），
+  #       否则后端还在生成、前端已把请求掐断，用户看到超时但记录其实已经落库
+  timeout: 90000
